@@ -28,7 +28,7 @@ class StatsPage {
     this.dailyStatCard = new HeroBox("Daily Rate 📈", "0%", 420, 100, 150, 90);
 
     // Filter tabs to switch between Completed Archives, Incomplete Archives, and Deleted Goals
-    this.activeTab = "completed"; // "completed" | "incomplete" | "deleted"
+    this.activeTab = "completed"; // "completed", "incomplete", "deleted"
     this.completedTabBtn = new Button("Completed", 45, 215, 160, 35, () => {
       this.activeTab = "completed";
     }, 13);
@@ -59,7 +59,7 @@ class StatsPage {
     let activeGoals = currentUser.getGoals();
     let archives = currentUser.getArchives();
 
-    // Separate archived goals into completed vs. incomplete
+    // Separate archived goals into completed vs incomplete
     let completedArchives = archives.filter((g) => g.completed);
     let incompleteArchives = archives.filter((g) => !g.completed);
 
@@ -111,7 +111,7 @@ class StatsPage {
     if (!targetGoal || !currentUser) return;
 
     if (this.activeTab === "deleted") {
-      // Restores deleted goal back to active goals and recalculates card Y-positions
+      // Restores deleted goal back to active goals and recalculates card Y positions
       currentUser.restoreDeletedGoal(targetGoal);
       targetGoal.archived = false;
       this.repositionActiveGoals();
@@ -211,7 +211,7 @@ class StatsPage {
       line(cardX + 415, cardY + 15, cardX + 415, cardY + cardH - 15);
       pop();
 
-      // Render Recover / Unarchive button
+      // Unarchive button
       this.rowButtons[i].label = this.activeTab === "deleted" ? "Restore" : "Unarchive";
       this.rowButtons[i].render();
     }
