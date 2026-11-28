@@ -17,15 +17,27 @@ class Goal {
     this.w = 510;
     this.h = 90;
     this.completedButton = new Button("Complete", this.x + this.w - 88, this.y + 10, 80, 30, () => this.onComplete(), 12)
-    this.archiveButton = new Button(
-      "Archive",
-      this.x + this.w - 88,
-      this.y + 50,
-      80,
-      30,
-      () => print("Archive"),
-      12,
-    );
+this.archiveButton = new Button(
+  "Archive",
+  this.x + this.w - 88,
+  this.y + 50,
+  80,
+  30,
+  () => {
+    if (currentUser) {
+      this.archived = true;
+      currentUser.archiveGoal(this);
+      let remaining = currentUser.getGoals();
+      for (let i = 0; i < remaining.length; i++) {
+        remaining[i].index = i;
+        remaining[i].y = 280 + i * 110;
+        remaining[i].completedButton.y = remaining[i].y + 10;
+        remaining[i].archiveButton.y = remaining[i].y + 50;
+      }
+    }
+  },
+  12
+);
   }
   draw() {
     push();
