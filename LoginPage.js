@@ -60,7 +60,12 @@ class LoginPage {
 
     for (let user of users) {
       if (email === user.email && password === user.password) {
+        currentUser = user
+        currentUser.isLoggedIn = true
         matches = true;
+
+        this.emailField.field.value('')
+        this.passwordField.field.value('')
         break
       }
     }

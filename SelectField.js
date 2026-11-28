@@ -18,6 +18,8 @@ class SelectField{
     this.field.style("border-radius", "10px"); 
     this.field.style("padding", "0 8px"); 
 
+    this.field.hide()
+
     
     let defaultBorder = '2px solid #283246';
     let activeBorder = `2px solid ${yellowCol}`;

@@ -1,5 +1,5 @@
 class Button{
-  constructor(desc,x,y,w,h,onPress){
+  constructor(desc,x,y,w,h, onPress, tSize=16){
     this.x = x;
     this.y = y;
     this.w = w;
@@ -8,6 +8,8 @@ class Button{
     this.pressTimer = 0
     this.onPress = onPress ?? (() => {})
     this.buttonHeld = false
+    this.tSize = tSize
+    this.bgColor = goldCol
   }  
   draw(){
     push()
@@ -24,8 +26,8 @@ class Button{
     fill(0, 0, 0, shadowBlur);
     rect(this.x + 2, this.y + 4 + yOffset, this.w, this.h, 10);
     
-    // Button background: Deep Blue
-    fill(goldCol);
+    // Button background: Gold
+    fill(this.bgColor);
     strokeWeight(2);
     if (this.isHovered) {
       stroke(yellowCol); // Gold highlight on hover
@@ -40,7 +42,7 @@ class Button{
     noStroke();
     fill(blackCol);
     textAlign(CENTER, CENTER);
-    textSize(16);
+    textSize(this.tSize);
     textStyle(BOLD);
     text(this.label, this.x + this.w / 2, this.y + this.h / 2 + yOffset);
     
