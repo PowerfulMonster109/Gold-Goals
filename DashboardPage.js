@@ -8,7 +8,7 @@ class DashboardPage{
     this.header.style("font-family", "sans-serif")
 
     this.logoutButton = new Button("Log Out", 485, 15, 100, 50, () => this.onLogOut())
-    this.statsMenuButton = new Button("Statistics & Archives", 5, 20, 170, 40)//add menu switching functions
+    this.statsMenuButton = new Button("Statistics & Archives", 5, 20, 170, 40, () => switchPage("stats"));//add menu switching functions
 
     this.headerLine = createElement("hr");
     this.headerLine.position(20, 70);
