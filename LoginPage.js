@@ -31,9 +31,11 @@ class LoginPage {
     this.passwordInvalidText.position(118, 450);
     this.passwordInvalidText.style("color", errorCol);
     this.passwordInvalidText.style("font-family", "sans-serif")
-    this.passwordInvalidText.hide();
+
+    this.hide()
   }
   show(){
+    this.header.show()
     this.emailField.render();
     this.passwordField.render();
     this.headerLine.show();

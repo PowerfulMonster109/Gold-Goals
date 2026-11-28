@@ -15,8 +15,6 @@ class InputField {
     this.field.style("outline", "none"); 
     this.field.style("box-shadow", "0 4px 6px rgba(0, 0, 0, 0.3)");
     this.field.style('box-sizing', 'border-box')
-
-    this.field.hide()
     
     let defaultBorder = '2px solid #283246';
     let activeBorder = `2px solid ${yellowCol}`;

@@ -1,4 +1,5 @@
 let button
+let goalSelect
 
 const yellowCol = '#ebf55b'
 const goldCol = '#D4AF37'
@@ -13,7 +14,8 @@ let clicked = false
 let loginPage
 let dashboardPage
 
-let currentPage = "login"
+
+let currentPage = "test"
 
 let users = [{'email': 'abc123@gmail.com', 'password': '1234'}, {'email': 'xyz123@gmail.com', 'password': 'password'}]
 
@@ -23,13 +25,11 @@ function setup() {
   describe("A 400 by 400 pixel gray canvas.");
   colour = '#0000FF'
   button = new Button('MyButton',50,50,200,100)
-  field = new InputField('My Text', 'email',100,100,200,100)
+  field = new InputField('My Text', 'email',300,100,200,100)
 
   loginPage = new LoginPage()
   dashboardPage = new DashboardPage()
-
-  loginPage.show()
-  dashboardPage.show()
+  goalSelect = new SelectField(100,100,100,40,["finance", "fitness"])
 }
 
 function draw() {
@@ -39,6 +39,10 @@ function draw() {
   else if(currentPage === "dashboard"){
     dashboardPage.draw()
   } 
+  else if(currentPage === "test"){
+    background(bgCol)
+    noLoop();
+  }
 }
 function mousePressed(){
   clicked = true
