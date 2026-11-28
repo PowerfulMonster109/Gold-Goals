@@ -15,7 +15,7 @@ let clicked = false
 
 let loginPage
 let dashboardPage
-
+let statsPage // FIX 1: Added global variable for StatsPage
 
 let currentPage = "dashboard"
 let demoUser;
@@ -36,6 +36,7 @@ function setup() {
   
   loginPage = new LoginPage()
   dashboardPage = new DashboardPage()
+  statsPage = new StatsPage() // FIX 2: Instantiated StatsPage
   goalSelect = new SelectField(100,100,100,40,["finance", "fitness"])
 
   showPages();
@@ -48,6 +49,9 @@ function draw() {
   else if(currentPage === "dashboard"){
     dashboardPage.draw()
   } 
+  else if(currentPage === "stats"){ // FIX 3: Added draw routing for "stats"
+    statsPage.draw()
+  }
   else if(currentPage === "test"){
     background(bgCol)
     noLoop();
@@ -55,18 +59,24 @@ function draw() {
     this.goalSelect.show();
   }
 }
+
 function mousePressed(){
   clicked = true
 }
+
 function mouseReleased(){
   clicked = false
 }
+
 function switchPage(targetPage){
   if(currentPage === "login"){
     loginPage.hide()
   }
   else if(currentPage === "dashboard"){
     dashboardPage.hide()
+  }
+  else if(currentPage === "stats"){ // FIX 4: Hide stats DOM elements when leaving
+    statsPage.hide()
   }
   currentPage = targetPage
 
@@ -80,7 +90,11 @@ function showPages(){
   else if(currentPage === "dashboard"){
     dashboardPage.show()
   }
+  else if(currentPage === "stats"){ // FIX 5: Show stats DOM elements when entering
+    statsPage.show()
+  }
 }
+
 function fillDemo(){
   let goal = {
     category: "finance", 
