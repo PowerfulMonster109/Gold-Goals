@@ -9,6 +9,9 @@ class HeroBox{
     this.headerSize = headerSize ?? 18
     this.descSize = descSize ?? 24
   }
+  updateSub(newDesc){
+    this.desc = newDesc;
+  }
   draw(){
     push()
     // 1. Container Card (Slate Navy with subtle Gold border)
