@@ -22,13 +22,13 @@ class StatsPage {
       switchPage("login");
     });
 
-    // Top 3 Stats HeroBoxes: Completed, Archived, and Completion Percentage
+    // Stats HeroBoxes: Completed, Archived, and Completion Percentage
     this.completedStatCard = new HeroBox("Completed ✅", 0, 30, 100, 150, 90);
     this.archivedStatCard = new HeroBox("Archived 📦", 0, 215, 100, 170, 90);
     this.rateStatCard = new HeroBox("Rate 📈", "0%", 420, 100, 150, 90);
 
     // Filter tabs: Completed Archives vs. Incomplete Archives
-    this.activeTab = "completed"; // "completed" | "incomplete"
+    this.activeTab = "completed"; // "completed" , "incomplete"
     this.completedTabBtn = new Button("Completed Archives", 45, 215, 245, 35, () => {
       this.activeTab = "completed";
       this.scrollOffset = 0;
@@ -84,7 +84,7 @@ class StatsPage {
       goals[i].baseY = 280 + i * 110;
     }
 
-    // Clamp scroll offset in case the list became shorter
+    // Scroll offset in case the list became shorter
     let list = this.getFilteredList();
     let maxOffset = Math.max(0, list.length * 105 - this.viewportHeight);
     this.scrollOffset = constrain(this.scrollOffset, 0, maxOffset);
