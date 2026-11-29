@@ -19,7 +19,7 @@ class Goal {
     this.w = 510;
     this.h = 90;
 
-    // Canvas-drawn buttons
+    // Canvas drawn buttons
     this.completedButton = new Button("Complete", this.x + this.w - 88, this.y + 10, 80, 30, () => this.onComplete(), 12);
     this.archiveButton = new Button("Archive", this.x + this.w - 88, this.y + 50, 80, 30, () => this.onArchive(), 12);
   }
