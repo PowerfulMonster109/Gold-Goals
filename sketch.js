@@ -67,7 +67,11 @@ function mousePressed(){
 function mouseReleased(){
   clicked = false
 }
-
+function mouseWheel(event){
+  if(currentPage === "dashboard"){
+    dashboardPage.handleMouseWheel(event)
+  }
+}
 function switchPage(targetPage){
   if(currentPage === "login"){
     loginPage.hide()
@@ -102,7 +106,42 @@ function fillDemo(){
     date:"11/28/26", 
     priority: "High"
   }
+  let goal1 = {
+    category: "finance", 
+    name: "Save $500 and retire my family", 
+    date:"11/28/26", 
+    priority: "High"
+  }
+  let goal2 = {
+    category: "finance", 
+    name: "Save $500 and retire my family", 
+    date:"11/28/26", 
+    priority: "High"
+  }
+  let goal3 = {
+    category: "finance", 
+    name: "Save $500 and retire my family", 
+    date:"11/28/26", 
+    priority: "High"
+  }
+  let goal4 = {
+    category: "finance", 
+    name: "Save $500 and retire my family", 
+    date:"11/28/26", 
+    priority: "High"
+  }
+  let goal5 = {
+    category: "finance", 
+    name: "Save $500 and retire my family", 
+    date:"11/28/26", 
+    priority: "High"
+  }
   demoUser = new User("demo@gmail.com", "1234")
   currentUser = demoUser
   demoUser.addGoal(goal, 0)
+  demoUser.addGoal(goal1, 1)
+  demoUser.addGoal(goal2, 2)
+  demoUser.addGoal(goal3, 3)
+  demoUser.addGoal(goal4, 4)
+  demoUser.addGoal(goal5, 5)
 }

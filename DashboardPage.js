@@ -21,8 +21,24 @@ class DashboardPage{
 
     this.goals = currentUser.goals
 
+    this.scrollOffset = 0
+    this.viewportY = 180;
+    this.viewportHeight = 380
     
     this.hide()
+  }
+  handleMouseWheel(event){
+    this.scrollOffset += event.deltaY * 0.4;
+
+    // Calculate total height of all goals (each goal is ~115px tall)
+    let totalGoalsHeight = this.goals.length * 115;
+    
+    // Max scroll limit: don't let them scroll past the bottom of the list
+    let maxOffset = Math.max(0, totalGoalsHeight - this.viewportHeight);
+
+    // Constrain scroll between 0 (top) and maxOffset (bottom)
+    this.scrollOffset = constrain(this.scrollOffset, 0, maxOffset);
+    console.log(this.scrollOffset)
   }
   draw(){
     background(bgCol)
@@ -30,11 +46,14 @@ class DashboardPage{
     this.goldBalanceCard.draw();
     this.messageCard.draw()
     this.goldMultiplierCard.draw();
+
+    this.goldBalanceCard.updateSub(currentUser ? currentUser.gold : 0);
+    this.goldMultiplierCard.updateSub(currentUser ? `${currentUser.multiplier}x` : "1x");
     
     this.statsMenuButton.render()
 
     for (let goal of this.goals){
-      goal.draw()
+      goal.draw(this.scrollOffset, this.viewportY, this.viewportHeight)
     }
   }
   show(){
