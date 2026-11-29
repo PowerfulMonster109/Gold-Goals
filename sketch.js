@@ -71,6 +71,9 @@ function mouseWheel(event){
   if(currentPage === "dashboard"){
     dashboardPage.handleMouseWheel(event)
   }
+  else if(currentPage === "stats"){
+    statsPage.handleMouseWheel(event)
+  }
 }
 function switchPage(targetPage){
   if(currentPage === "login"){
