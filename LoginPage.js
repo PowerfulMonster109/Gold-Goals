@@ -36,8 +36,8 @@ class LoginPage {
   }
   show(){
     this.header.show()
-    this.emailField.render();
-    this.passwordField.render();
+    this.emailField.show();
+    this.passwordField.show();
     this.headerLine.show();
     this.emailLine.show();
   }
