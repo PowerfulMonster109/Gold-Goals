@@ -97,11 +97,9 @@ class Goal {
 
     if (currentUser) {
       if (this.completed) {
-        currentUser.completedCount++;
         currentUser.gold = floor(currentUser.gold + 50 * currentUser.multiplier);
         currentUser.multiplier = round(currentUser.multiplier * 1.1, 1);
       } else {
-        currentUser.completedCount = Math.max(0, currentUser.completedCount - 1);
         currentUser.multiplier = round(currentUser.multiplier / 1.1, 1);
         currentUser.gold = floor(currentUser.gold - 50 * currentUser.multiplier);
       }
@@ -112,6 +110,7 @@ class Goal {
     if (currentUser) {
       this.archived = true;
       currentUser.archiveGoal(this);
+      if(this.completed) currentUser.completedCount++
       
       // Update indices and baseYs for remaining goals so they shift up cleanly
       let remaining = currentUser.getGoals();

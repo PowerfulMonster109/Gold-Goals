@@ -8,7 +8,8 @@ class DashboardPage{
     this.header.style("font-family", "sans-serif")
 
     this.logoutButton = new Button("Log Out", 485, 15, 100, 50, () => this.onLogOut())
-    this.statsMenuButton = new Button("Statistics & Archives", 5, 20, 170, 40, () => switchPage("stats"));//add menu switching functions
+    this.statsMenuButton = new Button("Statistics & Archives", 5, 20, 170, 40, () => switchPage("stats"));
+    this.newGoalButton = new Button("Create Goal + ", 45, 205, 180, 60, () => switchPage("create"))
 
     this.headerLine = createElement("hr");
     this.headerLine.position(20, 70);
@@ -22,7 +23,7 @@ class DashboardPage{
     this.goals = currentUser.goals
 
     this.scrollOffset = 0
-    this.viewportY = 180;
+    this.viewportY = 280;
     this.viewportHeight = 380
     
     this.hide()
@@ -51,10 +52,20 @@ class DashboardPage{
     this.goldMultiplierCard.updateSub(currentUser ? `${currentUser.multiplier}x` : "1x");
     
     this.statsMenuButton.render()
+    this.newGoalButton.render();
 
-    for (let goal of this.goals){
-      goal.draw(this.scrollOffset, this.viewportY, this.viewportHeight)
+    push();
+    // 1. CLIP FUNCTION: This creates an invisible window mask on the canvas.
+    // Anything drawn outside this rectangle (like above Y: 280) is automatically hidden!
+    clip(() => {
+      rect(30, this.viewportY, 540, this.viewportHeight);
+    });
+
+    // 2. Draw each goal inside the clipped viewport area
+    for (let i = 0; i < this.goals.length; i++) {
+      this.goals[i].draw(this.scrollOffset, this.viewportY, this.viewportHeight);
     }
+    pop();
   }
   show(){
     this.header.show()

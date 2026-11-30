@@ -46,7 +46,7 @@ class InputField {
   getValue(){
     return this.field.value()
   }
-  render(){
+  show(){
     this.field.show()
   }
   hide(){
