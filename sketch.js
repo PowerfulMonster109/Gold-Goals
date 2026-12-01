@@ -18,7 +18,7 @@ let dashboardPage
 let statsPage 
 let goalCreationPage
 
-let currentPage = "dashboard"
+let currentPage = "login"
 let demoUser;
 let users = []
 
@@ -116,40 +116,42 @@ function showPages(){
 function fillDemo(){
   let goal = {
     category: "finance", 
-    name: "Save $500 and retire my family", 
-    date:"11/28/26", 
+    name: "Save $500 and invest it into stocks", 
+    date:"11/11/26", 
     priority: "High"
   }
   let goal1 = {
-    category: "finance", 
-    name: "Save $500 and retire my family", 
-    date:"11/28/26", 
-    priority: "High"
+    category: "fitness", 
+    name: "Get a 6-pack", 
+    date:"09/12/26", 
+    priority: "Med"
   }
   let goal2 = {
-    category: "finance", 
-    name: "Save $500 and retire my family", 
-    date:"11/28/26", 
-    priority: "High"
+    category: "education", 
+    name: "Learn about AI", 
+    date:"02/01/27", 
+    priority: "Low"
   }
   let goal3 = {
-    category: "finance", 
-    name: "Save $500 and retire my family", 
-    date:"11/28/26", 
-    priority: "High"
-  }
-  let goal4 = {
-    category: "finance", 
-    name: "Save $500 and retire my family", 
-    date:"11/28/26", 
-    priority: "High"
-  }
-  let goal5 = {
-    category: "finance", 
-    name: "Save $500 and retire my family", 
-    date:"11/28/26", 
-    priority: "High"
-  }
+  category: "fitness",
+  name: "Run a 5k in under 25 minutes",
+  date: "12/15/26",
+  priority: "Med"
+};
+
+let goal4 = {
+  category: "career",
+  name: "Complete full-stack web dev portfolio",
+  date: "01/20/27",
+  priority: "High"
+};
+
+let goal5 = {
+  category: "personal",
+  name: "Read 12 non-fiction books this year",
+  date: "12/31/26",
+  priority: "Low"
+};
   demoUser = new User("demo@gmail.com", "1234")
   currentUser = demoUser
   demoUser.addGoal(goal, 0)
