@@ -31,13 +31,10 @@ class DashboardPage{
   handleMouseWheel(event){
     this.scrollOffset += event.deltaY * 0.4;
 
-    // Calculate total height of all goals (each goal is ~115px tall)
     let totalGoalsHeight = this.goals.length * 115;
     
-    // Max scroll limit: don't let them scroll past the bottom of the list
     let maxOffset = Math.max(0, totalGoalsHeight - this.viewportHeight);
 
-    // Constrain scroll between 0 (top) and maxOffset (bottom)
     this.scrollOffset = constrain(this.scrollOffset, 0, maxOffset);
     console.log(this.scrollOffset)
   }
@@ -55,13 +52,11 @@ class DashboardPage{
     this.newGoalButton.render();
 
     push();
-    // 1. CLIP FUNCTION: This creates an invisible window mask on the canvas.
-    // Anything drawn outside this rectangle (like above Y: 280) is automatically hidden!
+    
     clip(() => {
       rect(30, this.viewportY, 540, this.viewportHeight);
     });
 
-    // 2. Draw each goal inside the clipped viewport area
     for (let i = 0; i < this.goals.length; i++) {
       this.goals[i].draw(this.scrollOffset, this.viewportY, this.viewportHeight);
     }
