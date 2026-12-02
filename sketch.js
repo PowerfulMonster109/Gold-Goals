@@ -17,6 +17,7 @@ let loginPage
 let dashboardPage
 let statsPage 
 let goalCreationPage
+let badgesPage
 
 let currentPage = "login"
 let demoUser;
@@ -39,6 +40,7 @@ function setup() {
   dashboardPage = new DashboardPage()
   statsPage = new StatsPage() 
   goalCreationPage = new GoalCreationPage()
+  badgesPage = new BadgesPage()
   goalSelect = new SelectField(100,100,100,40,["finance", "fitness"])
 
   showPages();
@@ -62,6 +64,9 @@ function draw() {
     noLoop();
     this.field.show()
     this.goalSelect.show();
+  }
+  else if(currentPage === "badges"){
+    badgesPage.draw();
   }
 }
 
@@ -90,6 +95,9 @@ function switchPage(targetPage){
   else if(currentPage === "stats"){ // Hide stats DOM elements when leaving
     statsPage.hide()
   }
+  else if(currentPage === "badges"){
+    badgesPage.hide();
+  }
   else if(currentPage === "create"){
     goalCreationPage.hide();
   }
@@ -110,6 +118,9 @@ function showPages(){
   }
   else if(currentPage === "create"){
     goalCreationPage.show()
+  }
+  else if(currentPage === "badges"){
+    badgesPage.show();
   }
 }
 
