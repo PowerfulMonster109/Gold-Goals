@@ -10,6 +10,7 @@ class DashboardPage{
     this.logoutButton = new Button("Log Out", 485, 15, 100, 50, () => this.onLogOut())
     this.statsMenuButton = new Button("Statistics & Archives", 5, 20, 170, 40, () => switchPage("stats"));
     this.newGoalButton = new Button("Create Goal + ", 45, 205, 180, 60, () => switchPage("create"))
+    this.badgesButton = new Button("Badges 🏆", 245, 205, 160, 60, () => switchPage("badges"))
 
     this.headerLine = createElement("hr");
     this.headerLine.position(20, 70);
@@ -44,6 +45,8 @@ class DashboardPage{
     this.goldBalanceCard.draw();
     this.messageCard.draw()
     this.goldMultiplierCard.draw();
+    this.newGoalButton.render();
+    this.badgesButton.render();
 
     this.goldBalanceCard.updateSub(currentUser ? currentUser.gold : 0);
     this.goldMultiplierCard.updateSub(currentUser ? `${currentUser.multiplier}x` : "1x");
