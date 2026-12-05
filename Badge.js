@@ -2,6 +2,7 @@
 
 class Badge {
   constructor(data, x, y, w = 155, h = 155) {
+    //id for each button for clean list looping
     this.id = data.id;
     this.name = data.name;
     this.icon = data.icon;         // Emoji 
@@ -9,31 +10,37 @@ class Badge {
     this.accentColor = data.color; // Color change when unlocked
     this.unlocked = false;
 
+    //position vars
     this.x = x;
     this.y = y;
     this.w = w;
     this.h = h;
 
+    //clicked/hovered vars
     this.isHovered = false;
     this.wasClicked = false;
+    //timer to start a shake animation
     this.shakeTimer = 0; // Feedback if user lacks enough gold
   }
 
   update() {
+    //check if user is hovering over the button
     this.isHovered =
       mouseX > this.x &&
       mouseX < this.x + this.w &&
       mouseY > this.y &&
       mouseY < this.y + this.h;
 
+    //dec shake timer if it is greater than 0
     if (this.shakeTimer > 0) {
       this.shakeTimer--;
     }
 
-    // Trigger purchase on mouse release 
+    //set badge clicked var on mouse clicked 
     if (this.isHovered && clicked) {
       this.wasClicked = true;
     }
+    //on release of mouse after clicking the badge, the tryPurchase function is fired and the was clicked var is set back to false.
     if (!clicked && this.wasClicked) {
       this.wasClicked = false;
       if (this.isHovered && !this.unlocked) {
@@ -41,12 +48,15 @@ class Badge {
       }
     }
   }
-
+  
   tryPurchase() {
+    //check if user exists
     if (!currentUser) return;
 
+    //check if user has enough gold, if they do purchase the button
     if (currentUser.gold >= this.cost) {
       currentUser.gold -= this.cost;
+      //set badge to be unlocked
       this.unlocked = true;
     } else {
       // Trigger a shake if not enough coins
@@ -60,10 +70,13 @@ class Badge {
     // Vibrate & shake if user tried to buy without enough gold
     let offsetX = 0;
     if (this.shakeTimer > 0) {
+      //oscillation for the shake
       offsetX = sin(this.shakeTimer * 1.5) * 4;
     }
 
+    //var to draw the x of the badge
     let drawX = this.x + offsetX;
+    //var to set whether user can afford the badge based on how much gold they have
     let canAfford = currentUser && currentUser.gold >= this.cost;
 
     // Background & Border
@@ -76,6 +89,7 @@ class Badge {
       stroke(this.isHovered && canAfford ? yellowCol : "#334155");
       strokeWeight(1.5);
     }
+    //draw badge as a rect
     rect(drawX, this.y, this.w, this.h, 14);
 
     // Icon/badge circle
@@ -118,12 +132,13 @@ class Badge {
     fill(this.unlocked ? whiteCol : lightGreyCol);
     text(this.name, drawX + 8, this.y + 92, this.w - 16, 36);
 
-    // "UNLOCKED" Status 
+    // "UNLOCKED" Status - position vars
     let pillW = this.w - 30;
     let pillH = 22;
     let pillX = drawX + 15;
     let pillY = this.y + this.h - 30;
 
+    //render text based on if the badge is unlocked
     if (this.unlocked) {
       fill(this.accentColor);
       rect(pillX, pillY, pillW, pillH, 6);
@@ -131,6 +146,7 @@ class Badge {
       textSize(11);
       text("UNLOCKED ✨", centerX, pillY + pillH / 2);
     } else {
+      //render locked text - cost of the badge
       fill(canAfford ? goldCol : "#283246");
       rect(pillX, pillY, pillW, pillH, 6);
       fill(canAfford ? blackCol : lightGreyCol);
@@ -142,6 +158,7 @@ class Badge {
   }
 
   render() {
+    //run all functions for the badge - draw and update
     this.update();
     this.draw();
   }

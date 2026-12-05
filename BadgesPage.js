@@ -2,6 +2,7 @@
 
 class BadgesPage {
   constructor() {
+    //header for the page
     this.header = createElement("h1", "Badges Shop");
     this.header.position(0, 0);
     this.header.size(width, 0);
@@ -9,6 +10,7 @@ class BadgesPage {
     this.header.style("color", goldCol);
     this.header.style("font-family", "sans-serif");
 
+    //line to seperate header and content
     this.headerLine = createElement("hr");
     this.headerLine.position(20, 70);
     this.headerLine.style("width", width - 40 + "px");
@@ -25,6 +27,8 @@ class BadgesPage {
     });
 
     // Status HeroBoxes at top
+
+    //gold coins of the user
     this.goldBalanceCard = new HeroBox(
       "Gold Coins 🪙",
       currentUser ? currentUser.gold : 0,
@@ -33,6 +37,7 @@ class BadgesPage {
       190,
       90
     );
+    //badges unlocked display
     this.unlockedCountCard = new HeroBox(
       "Unlocked 🏆",
       "0 / 5",
@@ -42,12 +47,14 @@ class BadgesPage {
       90
     );
 
+    //hide page initially
     this.hide();
   }
 
   draw() {
     background(bgCol);
 
+    //draw all buttons
     this.dashboardButton.render();
     this.logoutButton.render();
 
@@ -55,9 +62,11 @@ class BadgesPage {
     let badges = currentUser ? currentUser.badges : [];
     let unlockedCount = badges.filter((b) => b.unlocked).length;
 
+    //update hero box descriptions with new text
     this.goldBalanceCard.updateSub(currentUser ? currentUser.gold : 0);
     this.unlockedCountCard.updateSub(`${unlockedCount} / ${badges.length}`);
 
+    //draw the hero boxes
     this.goldBalanceCard.draw();
     this.unlockedCountCard.draw();
 
@@ -77,11 +86,13 @@ class BadgesPage {
   }
 
   show() {
+    //show all DOM elements of the page
     this.header.show();
     this.headerLine.show();
   }
 
   hide() {
+    //hide all DOM elements of the page
     this.header.hide();
     this.headerLine.hide();
   }

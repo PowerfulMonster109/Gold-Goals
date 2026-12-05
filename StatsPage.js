@@ -1,5 +1,6 @@
 class StatsPage {
   constructor() {
+    //header for the page
     this.header = createElement("h1", "Stats & Archives");
     this.header.position(0, 0);
     this.header.size(width, 0);
@@ -7,6 +8,7 @@ class StatsPage {
     this.header.style("color", goldCol);
     this.header.style("font-family", "sans-serif");
 
+    //seperating line between the header and content
     this.headerLine = createElement("hr");
     this.headerLine.position(20, 70);
     this.headerLine.style("width", width - 40 + "px");
@@ -22,7 +24,7 @@ class StatsPage {
       switchPage("login");
     });
 
-    // Stats HeroBoxes: Completed, Archived, and Completion Percentage
+    // Stats HeroBoxes: completed, archived, and completion percentage
     this.completedStatCard = new HeroBox("Completed ✅", 0, 30, 100, 150, 90);
     this.archivedStatCard = new HeroBox("Archived 📦", 0, 215, 100, 170, 90);
     this.rateStatCard = new HeroBox("Rate 📈", "0%", 420, 100, 150, 90);
@@ -52,6 +54,7 @@ class StatsPage {
     this.hide();
   }
 
+  //get goals that are archived AND completed/incomplete based on the tab the user is on
   getFilteredList() {
     if (!currentUser) return [];
     let archives = currentUser.getArchives();
@@ -63,6 +66,7 @@ class StatsPage {
     }
   }
 
+  //increase scrolloffset to render boxes based on how far the user has scrolled with the mousewheel - use this var to render boxes in the view area
   handleMouseWheel(event) {
     let list = this.getFilteredList();
     this.scrollOffset += event.deltaY * 0.4;
@@ -72,6 +76,7 @@ class StatsPage {
     this.scrollOffset = constrain(this.scrollOffset, 0, maxOffset);
   }
 
+  //check if user/goal exists, then if goal is completed/incomplete, decrease the relevant user vars (completed and archived counts), put the goal back in the main list (readjusting its position vars), and readjust the archived goal position vars. 
   unarchiveGoalItem(targetGoal) {
     if (!targetGoal || !currentUser) return;
     currentUser.unarchiveGoal(targetGoal);
@@ -95,15 +100,19 @@ class StatsPage {
     background(bgCol);
 
     // Calculate stats from User fields
+
+    //completed and archived are grabbed from user stored vars
+    //rate is calculuated by dividing completed by archived to find what percentage of goals archived are completed. Avoids a div by 0 error by checking if archived > 0, if not then just rendering 0%
     let completed = currentUser ? currentUser.completedCount : 0;
     let archived = currentUser ? currentUser.archivedCount : 0;
     let rate = archived > 0 ? Math.round((completed / archived) * 100) + "%" : "0%";
 
-    // Update HeroBox subheaders dynamically
+    // Update HeroBox subheaders dynamically with the calculations/changed count vars
     this.completedStatCard.updateSub(completed);
     this.archivedStatCard.updateSub(archived);
     this.rateStatCard.updateSub(rate);
 
+    //draw the cards
     this.completedStatCard.draw();
     this.archivedStatCard.draw();
     this.rateStatCard.draw();
@@ -113,6 +122,7 @@ class StatsPage {
     let bottomEdge = this.viewportY + this.viewportHeight;
 
     if (list.length === 0) {
+      //render a message if there are no goals
       push();
       fill(lightGreyCol);
       noStroke();
@@ -121,6 +131,7 @@ class StatsPage {
       text(`No ${this.activeTab} archived goals.`, width / 2, 400);
       pop();
     } else {
+      //create the card position vars to draw based on scrollOffset
       let btnSlot = 0;
       for (let i = 0; i < list.length; i++) {
         let goal = list[i];
@@ -134,27 +145,35 @@ class StatsPage {
           continue;
         }
 
+        //draw the card with the appropriate border color
         push();
         fill(greyCol);
         stroke(goal.completed ? greenCol : goldCol);
         strokeWeight(1.5);
         rect(cardX, cardY, cardW, cardH, 12);
 
+        //render the name, wrapped around the bound by character (splits single words if too long)
         noStroke();
         textAlign(LEFT, TOP);
         textSize(16);
+        textWrap(CHAR)
         fill(whiteCol);
-        text(goal.name, cardX + 15, cardY + 15, 145, cardH - 30);
+        text(goal.name, cardX + 15, cardY + 15, 135, cardH - 30);
 
+        //render the category with the same wrapping
         fill(goldCol);
         textStyle(NORMAL);
         textAlign(CENTER);
         text(goal.category, cardX + 160, cardY + 25, 80, 50);
 
+        //render the priority with word wrapping (doesn't split single words)
         fill(lightGreyCol);
+        textWrap(WORD)
         text("Priority: " + goal.priority, cardX + 250, cardY + 25, 70, 80);
+        //render the date
         text(goal.date, cardX + 330, cardY + 25, 75, 50);
 
+        //render the lines that divide all the categories visually
         stroke(blueCol);
         strokeWeight(1);
         line(cardX + 155, cardY + 15, cardX + 155, cardY + cardH - 15);
@@ -190,18 +209,22 @@ class StatsPage {
     this.archivedStatCard.draw();
     this.rateStatCard.draw();
 
+    //choose the color for the selected tab in stats and archives
     this.completedTabBtn.bgColor = this.activeTab === "completed" ? yellowCol : goldCol;
     this.incompleteTabBtn.bgColor = this.activeTab === "incomplete" ? yellowCol : goldCol;
+    //render the tab buttons
     this.completedTabBtn.render();
     this.incompleteTabBtn.render();
   }
 
   show() {
+    //show all DOM elements
     this.header.show();
     this.headerLine.show();
   }
 
   hide() {
+    //hide all DOM elements
     this.header.hide();
     this.headerLine.hide();
   }

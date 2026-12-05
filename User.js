@@ -4,12 +4,17 @@ class User {
     this.email = email;
     this.password = password;
     this.isLoggedIn = false;
+    //arrays for where user goals are (completed, archived)
     this.goals = [];
     this.archives = [];
     this.gold = 0;
-    this.multiplier = 1;
+    //how many goals completed
     this.completedCount = 0;
+    //how many goals archived
     this.archivedCount = 0;
+    //which message to display
+    this.message = ""
+    //badges that the user has (locked vs unlocked tracked in badge class)
     this.badges = [
       new Badge({ id: 1, name: "Bronze Starter", icon: "🥉", cost: 50,  color: "#CD7F32" }, 55,  260),
       new Badge({ id: 2, name: "Goal Crusher",   icon: "🔥", cost: 150, color: "#F97316" }, 222, 260),
@@ -19,14 +24,17 @@ class User {
     ];
   }
 
+  //add a goal with its data and its position in the list of goals
   addGoal(data, index) {
     this.goals.push(new Goal(data, index));
   }
 
+  //return the users goals
   getGoals() {
     return this.goals;
   }
 
+  //remove the goal from the main list and add it to archives - inc archive count
   archiveGoal(goal) {
     let index = this.goals.indexOf(goal);
     if (index !== -1) {
@@ -35,7 +43,7 @@ class User {
       this.archivedCount++;
     }
   }
-
+  //remove the goal from the archive list and add it back to the main list - dec archive count
   unarchiveGoal(goal) {
     let index = this.archives.indexOf(goal);
     if (index !== -1) {
@@ -44,20 +52,8 @@ class User {
       this.archivedCount = Math.max(0, this.archivedCount - 1);
     }
   }
-
+  //return the users archives list
   getArchives() {
     return this.archives;
-  }
-
-  // Permanent deletion (no recovery list)
-  deleteGoal(goal) {
-    let goalIndex = this.goals.indexOf(goal);
-    if (goalIndex !== -1) {
-      this.goals.splice(goalIndex, 1);
-    }
-    let archiveIndex = this.archives.indexOf(goal);
-    if (archiveIndex !== -1) {
-      this.archives.splice(archiveIndex, 1);
-    }
   }
 }
